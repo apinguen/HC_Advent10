@@ -20,10 +20,9 @@
     <div id="visualizerDiv">
 
     </div>
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-    <script>
-        import { getDataBase, ref, push, remove, onValue } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-database.js";
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+        import { getDatabase, ref, push, remove, onValue } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-database.js";
 
         const firebaseConfig = {
 
