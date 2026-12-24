@@ -22,26 +22,14 @@ firebase.initializeApp(firebaseConfig);
 const queueRef = firebase.database().ref("queue");
 
 const form = document.getElementById("form");
-const urlInput = document.getElementById("url");
-const addButton = document.getElementById("add");
+const fileInput = document.getElementById("file");
+const uploadButton = document.getElementById("upload");
 const formMessage = document.getElementById("message");
 
 const startButton = document.getElementById("start");
-const skipButton = document.getElementById("skip");
-const startVisualizerButton = document.getElementById("startVisualizer");
 
-let queue = [];
-let ready = false;
-let started = false;
+function play() {
 
-function getVideoId(url) {
-    try {
-        const text = url.trim();
-        const id = text.split("v=")[1].substring(0,11);
-        return id;
-    } catch {
-        return null;
-    }
 }
 
 form.onsubmit = async e => {

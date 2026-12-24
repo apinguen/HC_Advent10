@@ -7,20 +7,16 @@
 </head>
 <body>
     <form id="form">
-        <input id="url" required>
-        <button id="add" type="submit">Add</button>
+        <input type="file" accept="audio/*" id="file" required>
+        <input id="username" placeholder="Your name" maxlength="30">
+        <button id="submit" type="submit">Upload (max 2 MB)</button>
         <p id="message"></p>
     </form>
 
     <div id="controls">
         <button id="start" disabled>Start playing</button>
-        <button id="skip">Skip</button>
-        <button id="startVisualizer">Start visualizer</button>
     </div>
-    <div id="player">
-
-    </div>
-    <div id="visualizer">
+    <div id="visualizerDiv">
 
     </div>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
