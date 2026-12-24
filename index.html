@@ -19,7 +19,7 @@
         <p id="status"></p>
     </div>
     <div id="visualizerDiv">
-
+        <canvas id="canvas" width="800" height="300"></canvas>
     </div>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -102,6 +102,119 @@
                 player.play();
             }
         })
+
+        // Visualizer is a modified version of the one I made for Day 7 (different theme though)
+        const ctx = document.getElementById("canvas");
+        const particles = Array.from({ length: 42 }, () => ({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: Math.random() * 2.2 + 0.6,
+            speed: Math.random() * 0.45 + 0.15,
+            drift: Math.random() * Math.PI * 2,
+            alpha: Math.random() * 0.5 + 0.2
+        }));
+
+        let audioCtx; // lets us interact with the browser's audio
+        let analyzer; // the audio analyzer!
+        let data; // frequency data
+
+        let isPlaying = false;
+
+        audio.onplay = () => { // upon playing the song
+            isPlaying = true;
+            if (!audioCtx) { // make sure everything is only initialized once
+                audioCtx = new AudioContext(); // if the browser-audio connection doesn't exist, create it!
+
+                const source = audioCtx.createMediaElementSource(audio); // audio source
+                analyzer = audioCtx.createAnalyser();
+
+                source.connect(analyzer); // connect analyzer to the audio 
+                analyzer.connect(audioCtx.destination); // send to your speakers
+
+                analyzer.fftSize = 128; // scary fast fourier transform, the math that lets this happen
+
+                data = new Uint8Array(analyzer.frequencyBinCount); // array of frequencies!
+
+                draw();
+            }
+
+            audioCtx.resume();
+        };
+
+        audio.onpause = () => {
+            isPlaying = false;
+        };
+
+        audio.onended = () => {
+            isPlaying = false;
+        };
+
+        function drawParticles() {
+            for (const p of particles) {
+                p.drift += 0.015;
+                p.y -= p.speed;
+                if (isPlaying) {
+                    p.y -= 2.5;
+                }
+                p.x += Math.sin(p.drift) * 0.35;
+
+                if (p.y < -6) {
+                    p.y = canvas.height + 6;
+                    p.x = Math.random() * canvas.width;
+                }
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r + 0.75, 0, Math.PI * 2);
+                if (isPlaying) {
+                    ctx.fillStyle = 'rgba(56, 249, 215, 1)';
+                } else {
+                    ctx.fillStyle = 'rgba(56, 249, 215,' + p.alpha + ')'
+                }
+                ctx.shadowColor = "#rgb(56, 249, 215)";
+                ctx.shadowBlur = 10;
+                ctx.fill();
+            }
+        }
+
+        function draw(time = 0) { // define a function called 'draw'
+            analyzer.getByteFrequencyData(data);
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height); // clear any other rectangles
+
+            const barWidth = canvas.width / data.length; // define a bar width
+
+            const barGradient = ctx.createLinearGradient(0, canvas.height, 0, 30);
+            barGradient.addColorStop(0, "rgba(59, 47, 158, 0.9)");
+            barGradient.addColorStop(0.5, "rgba(0, 180, 216, 0.8)");
+            barGradient.addColorStop(1, "rgba(56, 249, 215, 0.7)");
+
+            ctx.fillStyle = barGradient;
+            ctx.shadowColor = "rgb(56, 249, 215)";
+
+            for (let i = 0; i < data.length; i++) { // loop through all frequencies in our data
+                let height = 0;
+                if (isPlaying) {
+                    height = Math.max(4, (data[i] / 250) * (canvas.height - 40) );
+                } else {
+                    height = 10 + Math.sin(time * 0.002 + i * 0.25) * 6;
+                }
+
+                ctx.beginPath();
+                ctx.roundRect(
+                    i * barWidth,
+                    canvas.height - height,
+                    barWidth - 1,
+                    height,
+                    [4, 4, 0, 0]
+                ); // create one bar!
+                ctx.fill();
+            }
+            ctx.shadowBlur = 0;
+
+            drawParticles();
+            requestAnimationFrame(draw); 
+        }
+
     </script>
 </body>
 </html>
