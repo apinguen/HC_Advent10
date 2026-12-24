@@ -104,7 +104,8 @@
         })
 
         // Visualizer is a modified version of the one I made for Day 7 (different theme though)
-        const ctx = document.getElementById("canvas");
+        const canvas = document.getElementById("canvas");
+        const ctx = canvas.getContext("2d");
         const particles = Array.from({ length: 42 }, () => ({
             x: Math.random() * canvas.width,
             y: Math.random() * canvas.height,
@@ -120,12 +121,12 @@
 
         let isPlaying = false;
 
-        audio.onplay = () => { // upon playing the song
+        player.onplay = () => { // upon playing the song
             isPlaying = true;
             if (!audioCtx) { // make sure everything is only initialized once
                 audioCtx = new AudioContext(); // if the browser-audio connection doesn't exist, create it!
 
-                const source = audioCtx.createMediaElementSource(audio); // audio source
+                const source = audioCtx.createMediaElementSource(player); // audio source
                 analyzer = audioCtx.createAnalyser();
 
                 source.connect(analyzer); // connect analyzer to the audio 
@@ -141,11 +142,11 @@
             audioCtx.resume();
         };
 
-        audio.onpause = () => {
+        player.onpause = () => {
             isPlaying = false;
         };
 
-        audio.onended = () => {
+        player.onended = () => {
             isPlaying = false;
         };
 
@@ -166,11 +167,11 @@
                 ctx.beginPath();
                 ctx.arc(p.x, p.y, p.r + 0.75, 0, Math.PI * 2);
                 if (isPlaying) {
-                    ctx.fillStyle = 'rgba(56, 249, 215, 1)';
+                    ctx.fillStyle = '#fc9314';
                 } else {
-                    ctx.fillStyle = 'rgba(56, 249, 215,' + p.alpha + ')'
+                    ctx.fillStyle = 'rgba(206, 145, 95,' + p.alpha + ')'
                 }
-                ctx.shadowColor = "#rgb(56, 249, 215)";
+                ctx.shadowColor = "#d18504";
                 ctx.shadowBlur = 10;
                 ctx.fill();
             }
@@ -184,19 +185,19 @@
             const barWidth = canvas.width / data.length; // define a bar width
 
             const barGradient = ctx.createLinearGradient(0, canvas.height, 0, 30);
-            barGradient.addColorStop(0, "rgba(59, 47, 158, 0.9)");
-            barGradient.addColorStop(0.5, "rgba(0, 180, 216, 0.8)");
-            barGradient.addColorStop(1, "rgba(56, 249, 215, 0.7)");
+            barGradient.addColorStop(0, "#fce702");
+            barGradient.addColorStop(0.5, "#fc7202");
+            barGradient.addColorStop(1, "#fc0202");
 
             ctx.fillStyle = barGradient;
-            ctx.shadowColor = "rgb(56, 249, 215)";
+            ctx.shadowColor = "#d18504";
 
             for (let i = 0; i < data.length; i++) { // loop through all frequencies in our data
                 let height = 0;
                 if (isPlaying) {
-                    height = Math.max(4, (data[i] / 250) * (canvas.height - 40) );
+                    height = Math.max(50, (data[i] / 250) * (canvas.height - 40) );
                 } else {
-                    height = 10 + Math.sin(time * 0.002 + i * 0.25) * 6;
+                    height = 100 + 50 * Math.sin(time * 0.002 + i * 10);
                 }
 
                 ctx.beginPath();
@@ -205,7 +206,7 @@
                     canvas.height - height,
                     barWidth - 1,
                     height,
-                    [4, 4, 0, 0]
+                    [1, 1, 0, 0]
                 ); // create one bar!
                 ctx.fill();
             }
