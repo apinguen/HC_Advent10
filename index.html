@@ -55,7 +55,8 @@
         const submitButton = document.getElementById("submit");
         const formMessage = document.getElementById("message");
 
-        const startButton = document.getElementById("start");
+        const player = document.getElementById("player");
+        const statusMessage = document.getElementById("status");
 
         submitButton.onclick = () => {
             const username = usernameInput.value;
@@ -83,12 +84,24 @@
                     });
                     formMessage.textContent = "Uploaded"
                 } catch (err) {
-                    alert(err.message);
                     formMessage.textContent = "Error: " + err.message;
                 }
             };
             reader.readAsDataURL(file);
         }
+
+        onValue(ref(database, "current"), snapshot => {
+            const song = snapshot.val();
+            if (!song) {
+                return;
+            }
+            const wasPlaying = !player.paused;
+            player.src = song.data;
+            statusMessage.textContent = song.name + " (Submitted by " + (song.username || "unknown") + ")";
+            if (wasPlaying) {
+                player.play();
+            }
+        })
     </script>
 </body>
 </html>
