@@ -212,10 +212,11 @@
 
             for (let i = 0; i < data.length; i++) { // loop through all frequencies in our data
                 let height = 0;
+                const distance = Math.floor(Math.abs(i - (data.length - 1) / 2));
                 if (isPlaying) {
-                    height = Math.max(50, (data[i] / 250) * (canvas.height - 40) );
+                    height = Math.max(10, (data[distance] / 300) * (canvas.height + 50)) * 0.7;
                 } else {
-                    height = 100 + 50 * Math.sin(time * 0.002 + i * 10);
+                    height = 50 + 50 * Math.sin(time * 0.002 + i * 10);
                 }
 
                 ctx.beginPath();
