@@ -9,9 +9,10 @@
     <form id="form">
         <input type="file" accept="audio/*" id="file" required>
         <input id="username" placeholder="Your name" maxlength="30">
-        <button id="submit" type="submit">Upload (max 2 MB)</button>
-        <p id="message"></p>
+        
     </form>
+    <button id="submit" type="submit">Upload (max 2 MB)</button>
+    <p id="message"></p>
 
     <div id="controls">
         <audio id="player" controls loop></audio>
@@ -20,9 +21,12 @@
     <div id="visualizerDiv">
 
     </div>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-        import { getDatabase, ref, push, remove, onValue } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-database.js";
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+        import { getDatabase, ref, set, onValue }
+            from "https://www.gstatic.com/firebasejs/12.0.0/firebase-database.js";
 
         const firebaseConfig = {
 
@@ -42,8 +46,8 @@
 
         };
 
-        firebase.initializeApp(firebaseConfig);
-        const database = firebase.database;
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
 
         const form = document.getElementById("form");
         const fileInput = document.getElementById("file");
@@ -53,7 +57,7 @@
 
         const startButton = document.getElementById("start");
 
-        uploadButton.onclick = () => {
+        submitButton.onclick = () => {
             const username = usernameInput.value;
             const file = fileInput.files[0];
             if (!username) {
@@ -79,6 +83,7 @@
                     });
                     formMessage.textContent = "Uploaded"
                 } catch (err) {
+                    alert(err.message);
                     formMessage.textContent = "Error: " + err.message;
                 }
             };
