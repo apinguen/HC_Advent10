@@ -14,7 +14,8 @@
     </form>
 
     <div id="controls">
-        <button id="start" disabled>Start playing</button>
+        <audio id="player" controls loop></audio>
+        <p id="status"></p>
     </div>
     <div id="visualizerDiv">
 
@@ -43,35 +44,47 @@
         };
 
         firebase.initializeApp(firebaseConfig);
-        const queueRef = firebase.database().ref("queue");
+        const database = firebase.database;
 
         const form = document.getElementById("form");
         const fileInput = document.getElementById("file");
-        const uploadButton = document.getElementById("upload");
+        const usernameInput = document.getElementById("username")
+        const submitButton = document.getElementById("submit");
         const formMessage = document.getElementById("message");
 
         const startButton = document.getElementById("start");
 
-        function play() {
-
-        }
-
-        form.onsubmit = async e => {
-            const id = getVideoId(urlInput.value);
-            if (id == null) {
-                formMessage.textContent = "Not a valid url";
+        uploadButton.onclick = () => {
+            const username = usernameInput.value;
+            const file = fileInput.files[0];
+            if (!username) {
+                formMessage.textContent = "Put a username";
+                return;
+            }
+            if (!file) {
+                formMessage.textContent = "Choose a file";
+                return;
+            }
+            if (file.size > 2 * 1024 * 1024) {
+                formMessage.textContent = "File over 2MB";
                 return;
             }
 
-            try {
-                await push(queueRef, id);
-                urlInput.value = "";
-                formMessage.textContent = "Added link";
-            } catch (err) {
-                formMessage.textContent = "Couldn't add: " + err.message;
-                alert(err.message);
-            }
-        };
+            const reader = new FileReader();
+            reader.onload = async () => {
+                try {
+                    await set(ref(database, "current"), {
+                        username,
+                        name: file.name,
+                        data: reader.result
+                    });
+                    formMessage.textContent = "Uploaded"
+                } catch (err) {
+                    formMessage.textContent = "Error: " + err.message;
+                }
+            };
+            reader.readAsDataURL(file);
+        }
     </script>
 </body>
 </html>
