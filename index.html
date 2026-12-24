@@ -6,21 +6,36 @@
     <title>Fireplace</title>
 </head>
 <body>
-    <form id="form">
+    <h1>Fireplace</h1>
+    <div class="fireplace">
+        <div class="mantel">
+            <div class="lights"></div>
+        </div>
+        <div class="bricks">
+            <div id="fireDiv">
+                <canvas id="canvas" width="800" height="300"></canvas>
+            </div>
+            <div class="log"></div>
+            <div class="log"></div>
+        </div>
+        <div class="fireplaceBottom"></div>
+    </div>
+    <div class="panel">
+        <form id="form">
         <input type="file" accept="audio/*" id="file" required>
         <input id="username" placeholder="Your name" maxlength="30">
-        
-    </form>
-    <button id="submit" type="submit">Upload (max 2 MB)</button>
-    <p id="message"></p>
+        </form>
 
-    <div id="controls">
-        <audio id="player" controls loop></audio>
-        <p id="status"></p>
+        <button id="submit" type="submit">Upload (max 2 MB)</button>
+            <p id="message"></p>
+
+            <div id="controls">
+            <audio id="player" controls loop></audio>
+            <p id="status"></p>
+        </div>
     </div>
-    <div id="visualizerDiv">
-        <canvas id="canvas" width="800" height="300"></canvas>
-    </div>
+    
+    
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
     <script type="module">
