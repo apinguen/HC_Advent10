@@ -4,23 +4,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fireplace</title>
+    <link rel="stylesheet" href="main.css">
 </head>
 <body>
     <h1>Fireplace</h1>
     <div class="fireplace">
         <div class="mantel">
-            <div class="lights"></div>
+            <div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i></div>
         </div>
         <div class="bricks">
             <div id="fireDiv">
-                <canvas id="canvas" width="800" height="300"></canvas>
+                <div class="log1 log"></div>
+                <div class="log2 log"></div>
+                <canvas id="canvas" width="800" height="500"></canvas>
+                
             </div>
-            <div class="log"></div>
-            <div class="log"></div>
         </div>
         <div class="fireplaceBottom"></div>
     </div>
     <div class="panel">
+        <p>Upload a song to let it be seen by all users of this website! Max file size is 2MB because I broke and can't afford more Firebase storage</p>
         <form id="form">
         <input type="file" accept="audio/*" id="file" required>
         <input id="username" placeholder="Your name" maxlength="30">
